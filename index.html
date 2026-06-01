@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExcelCut Booster - A Magical Excel Add-in</title>
+  <meta name="description" content="ExcelCut Booster is a premium Excel productivity add-in for cleaning data, reconciliation, bulk merge, workbook health check and PDF reporting. Get 7 days full premium trial." />
+  <meta name="theme-color" content="#0f7a2f" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="ExcelCut Booster - A Magical Excel Add-in" />
+  <meta property="og:description" content="Turn repetitive Excel work into smart results. Get 7 Days Full Premium Trial." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --green: #12843b;
+      --green-2: #22c55e;
+      --dark: #071426;
+      --dark-2: #0d223a;
+      --text: #102033;
+      --muted: #5d6b7a;
+      --soft: #eef8f1;
+      --line: #dbe7df;
+      --white: #ffffff;
+      --shadow: 0 20px 60px rgba(7, 20, 38, 0.14);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(34, 197, 94, 0.18), transparent 34%),
+        radial-gradient(circle at top right, rgba(18, 132, 59, 0.12), transparent 30%),
+        linear-gradient(180deg, #ffffff 0%, #f7fbf8 44%, #ffffff 100%);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(219, 231, 223, 0.75);
+    }
+
+    .nav-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0b3d22, #16a34a);
+      color: white;
+      box-shadow: 0 10px 24px rgba(18, 132, 59, 0.28);
+      font-size: 26px;
+      font-weight: 900;
+    }
+
+    .brand span {
+      display: block;
+      line-height: 1.1;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: #324254;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 900;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, #0f7a2f, #22c55e);
+      box-shadow: 0 14px 32px rgba(18, 132, 59, 0.28);
+    }
+
+    .btn-dark {
+      color: white;
+      background: linear-gradient(135deg, #071426, #0d223a);
+      box-shadow: 0 14px 32px rgba(7, 20, 38, 0.18);
+    }
+
+    .btn-light {
+      color: var(--dark);
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      position: relative;
+      padding: 72px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border: 1px solid rgba(18, 132, 59, 0.18);
+      background: rgba(238, 248, 241, 0.9);
+      border-radius: 999px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .spark {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--green-2);
+      box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.13);
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 0.98;
+      letter-spacing: -3px;
+      color: var(--dark);
+      margin-bottom: 18px;
+    }
+
+    .highlight {
+      color: var(--green);
+      position: relative;
+      display: inline-block;
+    }
+
+    .highlight::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      bottom: 3px;
+      height: 12px;
+      background: rgba(34, 197, 94, 0.18);
+      z-index: -1;
+      border-radius: 999px;
+    }
+
+    .hero-sub {
+      font-size: clamp(17px, 2vw, 22px);
+      color: #344456;
+      max-width: 650px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 680px;
+    }
+
+    .trust {
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      font-weight: 800;
+      color: #203247;
+    }
+
+    .trust small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .product-stage {
+      position: relative;
+      min-height: 540px;
+      display: grid;
+      place-items: center;
+    }
+
+    .glow-ring {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.28), transparent 64%);
+      filter: blur(8px);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.75; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    .product-card {
+      position: relative;
+      width: min(360px, 84vw);
+      min-height: 430px;
+      border-radius: 36px;
+      padding: 36px 30px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.11), transparent 28%),
+        linear-gradient(145deg, #061425, #0b2818 58%, #071426);
+      color: white;
+      box-shadow:
+        0 40px 90px rgba(7, 20, 38, 0.34),
+        0 0 0 1px rgba(255,255,255,0.08) inset,
+        0 0 40px rgba(34, 197, 94, 0.32);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .product-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 120deg, transparent, rgba(34, 197, 94, 0.28), transparent 34%);
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .product-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .x-icon {
+      width: 94px;
+      height: 94px;
+      border-radius: 26px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      background: linear-gradient(135deg, #0f7a2f, #22c55e);
+      box-shadow: 0 0 28px rgba(34, 197, 94, 0.75);
+      font-size: 62px;
+      font-weight: 900;
+    }
+
+    .product-card h2 {
+      font-size: 38px;
+      line-height: 1.02;
+      letter-spacing: -1.2px;
+      margin-bottom: 12px;
+    }
+
+    .product-card p {
+      color: #dfeee5;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .mini-icons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      font-size: 11px;
+      color: #c9f8d6;
+      font-weight: 800;
+    }
+
+    .mini-icons div {
+      border: 1px solid rgba(201, 248, 214, 0.22);
+      padding: 10px 6px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .float-card {
+      position: absolute;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 20px 40px rgba(7, 20, 38, 0.12);
+      font-weight: 900;
+      color: var(--dark);
+      z-index: 3;
+    }
+
+    .float-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .float-1 { left: 0; top: 92px; }
+    .float-2 { right: 8px; top: 150px; }
+    .float-3 { left: 34px; bottom: 120px; }
+    .float-4 { right: 34px; bottom: 86px; }
+
+    section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 34px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      box-shadow: 0 14px 36px rgba(7, 20, 38, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: var(--soft);
+      color: var(--green);
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .feature h3 {
+      color: var(--dark);
+      font-size: 18px;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pricing-wrap {
+      background:
+        radial-gradient(circle at top, rgba(34, 197, 94, 0.16), transparent 40%),
+        linear-gradient(135deg, #071426, #0d223a);
+      color: white;
+      border-radius: 38px;
+      padding: 46px 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pricing-wrap::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.18);
+      filter: blur(10px);
+    }
+
+    .pricing-wrap .section-head h2,
+    .pricing-wrap .section-head p {
+      color: white;
+      position: relative;
+      z-index: 1;
+    }
+
+    .plans {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .plan {
+      background: rgba(255,255,255,0.96);
+      color: var(--dark);
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.16);
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      color: white;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 6px 12px;
+      white-space: nowrap;
+    }
+
+    .plan h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      color: var(--green);
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -1.5px;
+    }
+
+    .duration {
+      color: var(--muted);
+      font-weight: 800;
+      margin: 8px 0 16px;
+    }
+
+    .plan ul {
+      list-style: none;
+      color: #324254;
+      font-size: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .plan li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 14px 36px rgba(7, 20, 38, 0.06);
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .step h3 {
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .demo-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .before-after {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .ba-head {
+      padding: 16px 20px;
+      color: white;
+      font-weight: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ba-before { background: linear-gradient(135deg, #8b1e1e, #ef4444); }
+    .ba-after { background: linear-gradient(135deg, #0f7a2f, #22c55e); }
+
+    .sheet {
+      padding: 18px;
+      display: grid;
+      gap: 8px;
+      background:
+        linear-gradient(#f7faf8 1px, transparent 1px),
+        linear-gradient(90deg, #f7faf8 1px, transparent 1px);
+      background-size: 42px 42px;
+      min-height: 250px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 0.8fr;
+      gap: 8px;
+    }
+
+    .cell {
+      padding: 10px;
+      border-radius: 10px;
+      background: white;
+      border: 1px solid #e6eee8;
+      color: #3d4d5f;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .bad { background: #fff1f1; color: #9b1c1c; }
+    .good { background: #f0fdf4; color: #126b32; }
+
+    .faq {
+      display: grid;
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    details {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 28px rgba(7, 20, 38, 0.05);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 900;
+      color: var(--dark);
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .cta {
+      text-align: center;
+      border-radius: 38px;
+      padding: 54px 24px;
+      background:
+        radial-gradient(circle at center, rgba(34,197,94,0.22), transparent 44%),
+        linear-gradient(135deg, #071426, #0d223a);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 {
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      color: #dce8e1;
+      font-size: 18px;
+      max-width: 740px;
+      margin: 0 auto 24px;
+    }
+
+    .footer {
+      padding: 34px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .mobile-wa {
+      display: none;
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 50;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .hero-grid,
+      .demo-box {
+        grid-template-columns: 1fr;
+      }
+
+      .product-stage {
+        min-height: 500px;
+      }
+
+      .features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .plans,
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page, .nav-inner {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .nav-inner {
+        min-height: 66px;
+      }
+
+      .brand span {
+        font-size: 14px;
+      }
+
+      .brand small {
+        font-size: 10px;
+      }
+
+      .logo {
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+      }
+
+      .nav-links .btn {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -1.8px;
+      }
+
+      .trust-row,
+      .features,
+      .plans,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .product-stage {
+        min-height: 460px;
+        margin-top: 14px;
+      }
+
+      .product-card {
+        width: 100%;
+        min-height: 380px;
+      }
+
+      .float-card {
+        font-size: 12px;
+        padding: 10px;
+      }
+
+      .float-1 { left: 2px; top: 20px; }
+      .float-2 { right: 2px; top: 76px; }
+      .float-3 { left: 8px; bottom: 34px; }
+      .float-4 { right: 8px; bottom: 0; }
+
+      section {
+        padding: 42px 0;
+      }
+
+      .pricing-wrap,
+      .cta {
+        border-radius: 26px;
+      }
+
+      .mobile-wa {
+        display: block;
+      }
+
+      body {
+        padding-bottom: 82px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    EDIT THESE VALUES ONLY:
+    1) WhatsApp number
+    2) Download link when your .xlam file is ready
+    3) Demo video link if available
+  -->
+  <script>
+    const WHATSAPP_NUMBER = "918384882675";
+    const DOWNLOAD_LINK = "#"; 
+    const DEMO_VIDEO_LINK = "#";
+
+    const trialMessage = encodeURIComponent(
+      "Hi, I want 7 Days Full Premium Trial of ExcelCut Booster.%0A%0AName:%0AProfession:%0AExcel Version:%0ADevice: Single Device"
+    );
+
+    const buyMessage = encodeURIComponent(
+      "Hi, I want to buy ExcelCut Booster.%0A%0APlan:%0AName:%0ADevice:"
+    );
+
+    function openWhatsApp(type = "trial") {
+      const msg = type === "buy" ? buyMessage : trialMessage;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function openDownload() {
+      if (!DOWNLOAD_LINK || DOWNLOAD_LINK === "#") {
+        openWhatsApp("trial");
+        return;
+      }
+      window.open(DOWNLOAD_LINK, "_blank");
+    }
+
+    function openDemo() {
+      if (!DEMO_VIDEO_LINK || DEMO_VIDEO_LINK === "#") {
+        openWhatsApp("trial");
+        return;
+      }
+      window.open(DEMO_VIDEO_LINK, "_blank");
+    }
+  </script>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="ExcelCut Booster Home">
+        <div class="logo">X</div>
+        <div>
+          <span>ExcelCut Booster</span>
+          <small>A Magical Excel Add-in</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#trial">Trial</a>
+        <a href="#faq">FAQ</a>
+        <button class="btn btn-primary" onclick="openWhatsApp('trial')">Get 7 Days Trial</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="page hero-grid">
+        <div>
+          <div class="eyebrow"><span class="spark"></span> 7 Days Full Premium Trial Available</div>
+          <h1>ExcelCut Booster<br><span class="highlight">A Magical Excel Add-in</span></h1>
+          <p class="hero-sub">
+            Daily Excel cleaning, matching, merging, reporting aur PDF export ko fast, clean aur professional banaye.
+            Excel ka repetitive kaam ab smart ho gaya.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openWhatsApp('trial')">WhatsApp par Trial Lo</button>
+            <button class="btn btn-light" onclick="openDemo()">Demo Dekho</button>
+            <button class="btn btn-dark" onclick="openDownload()">Download / Install</button>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust">⚡ Save Time<small>Manual work ko reduce kare</small></div>
+            <div class="trust">🎯 Improve Accuracy<small>Errors aur mismatch pakde</small></div>
+            <div class="trust">🛡️ Professional Tool<small>Office users ke liye built</small></div>
+          </div>
+        </div>
+
+        <div class="product-stage" aria-label="ExcelCut Booster product visual">
+          <div class="glow-ring"></div>
+
+          <div class="float-card float-1">Messy Data <span>Before</span></div>
+          <div class="float-card float-2">Clean Reports <span>After</span></div>
+          <div class="float-card float-3">Bulk Merge <span>Excel / CSV</span></div>
+          <div class="float-card float-4">PDF Export <span>Reports Ready</span></div>
+
+          <div class="product-card">
+            <div class="product-content">
+              <div class="x-icon">X</div>
+              <h2>ExcelCut<br><span style="color:#67ff8e;">Booster</span></h2>
+              <p>Smart Tools.<br>Powerful Results.<br><span style="color:#67ff8e;">Zero Manual Pain.</span></p>
+              <div class="mini-icons">
+                <div>FAST</div>
+                <div>CLEAN</div>
+                <div>CHECK</div>
+                <div>EXPORT</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="page">
+        <div class="section-head">
+          <h2>Premium Powers for Working Professionals</h2>
+          <p>MIS, accounts, HR, sales, purchase, inventory aur daily Excel users ke repetitive tasks ke liye useful toolkit.</p>
+        </div>
+
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">🪄</div>
+            <h3>Magic Clean Wizard</h3>
+            <p>Messy data ko seconds me clean, standard aur ready-to-use banaye.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">🔍</div>
+            <h3>Reconciliation Studio</h3>
+            <p>Do lists compare kare, missing records, mismatches aur duplicate keys pakde.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">📁</div>
+            <h3>Bulk Merge / File Processor</h3>
+            <p>Multiple Excel/CSV files ko combine, convert aur process kare bina copy-paste ke.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">🩺</div>
+            <h3>Workbook Doctor</h3>
+            <p>Heavy workbook, formula errors, external links aur performance issues ka health check.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">📄</div>
+            <h3>PDF & Dashboard Studio</h3>
+            <p>Professional reports, dashboards aur PDF exports formatting preserve ke saath.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="page">
+        <div class="section-head">
+          <h2>Before ExcelCut vs After ExcelCut</h2>
+          <p>Jo kaam roz 30–60 minutes leta hai, use smart workflow me convert karo.</p>
+        </div>
+
+        <div class="demo-box">
+          <div class="before-after">
+            <div class="ba-head ba-before">
+              <span>Before</span>
+              <span>Manual & Messy</span>
+            </div>
+            <div class="sheet">
+              <div class="row"><div class="cell bad">Duplicate</div><div class="cell bad">mismatch-001</div><div class="cell bad">#N/A</div></div>
+              <div class="row"><div class="cell"> extra space </div><div class="cell bad">Wrong Case</div><div class="cell">Manual</div></div>
+              <div class="row"><div class="cell bad">Blank</div><div class="cell">Copy Paste</div><div class="cell bad">Error</div></div>
+              <div class="row"><div class="cell">CSV</div><div class="cell bad">Unclean</div><div class="cell">Slow</div></div>
+            </div>
+          </div>
+
+          <div class="before-after">
+            <div class="ba-head ba-after">
+              <span>After</span>
+              <span>Clean & Professional</span>
+            </div>
+            <div class="sheet">
+              <div class="row"><div class="cell good">Clean Data</div><div class="cell good">Matched</div><div class="cell good">OK</div></div>
+              <div class="row"><div class="cell good">Proper Case</div><div class="cell good">Trimmed</div><div class="cell good">Ready</div></div>
+              <div class="row"><div class="cell good">No Blanks</div><div class="cell good">Merged</div><div class="cell good">Fast</div></div>
+              <div class="row"><div class="cell good">Dashboard</div><div class="cell good">PDF</div><div class="cell good">Done</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="page">
+        <div class="pricing-wrap">
+          <div class="section-head">
+            <h2>Simple Pricing</h2>
+            <p>Start with trial. Continue with the plan that fits your work.</p>
+          </div>
+
+          <div class="plans">
+            <article class="plan">
+              <div class="badge">BEST VALUE</div>
+              <h3>Single Device</h3>
+              <div class="price">₹499</div>
+              <div class="duration">/ Year</div>
+              <ul>
+                <li>1 device license</li>
+                <li>Premium features</li>
+                <li>For individual users</li>
+              </ul>
+            </article>
+
+            <article class="plan">
+              <h3>2 Devices</h3>
+              <div class="price">₹699</div>
+              <div class="duration">/ Year</div>
+              <ul>
+                <li>2 device license</li>
+                <li>Useful for small team</li>
+                <li>Premium features</li>
+              </ul>
+            </article>
+
+            <article class="plan">
+              <h3>5 Devices</h3>
+              <div class="price">₹999</div>
+              <div class="duration">/ Year</div>
+              <ul>
+                <li>5 device license</li>
+                <li>Team friendly plan</li>
+                <li>Best for office teams</li>
+              </ul>
+            </article>
+
+            <article class="plan">
+              <h3>Lifetime</h3>
+              <div class="price">₹2999</div>
+              <div class="duration">/ Single Device</div>
+              <ul>
+                <li>Single device lifetime</li>
+                <li>No yearly renewal</li>
+                <li>Premium access</li>
+              </ul>
+            </article>
+          </div>
+
+          <div style="text-align:center; margin-top:28px;">
+            <button class="btn btn-primary" onclick="openWhatsApp('buy')">Plan Buy Karna Hai</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trial">
+      <div class="page">
+        <div class="section-head">
+          <h2>7 Days Trial Kaise Milega?</h2>
+          <p>Simple WhatsApp-based process. Aap details bhejo, trial key receive karo, install karo aur use start karo.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3>WhatsApp Message</h3>
+            <p>Trial button par click karke apna name, profession aur Excel version bheje.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3>Trial Key Receive</h3>
+            <p>Aapko 7 days full premium trial key WhatsApp par provide ki jayegi.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3>Install & Activate</h3>
+            <p>ExcelCut Booster install karke activation form me trial key enter kare.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-num">4</div>
+            <h3>Use Full Features</h3>
+            <p>7 days tak premium features use kare. Payment ke baad paid license activate ho jayega.</p>
+          </article>
+        </div>
+
+        <div style="text-align:center; margin-top:30px;">
+          <button class="btn btn-primary" onclick="openWhatsApp('trial')">Mujhe 7 Days Trial Chahiye</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="page">
+        <div class="section-head">
+          <h2>Common Questions</h2>
+          <p>Trial start karne se pehle basic clarity.</p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Kya trial me premium features milenge?</summary>
+            <p>Haan, 7 days ke liye full premium trial diya ja sakta hai so user actual value experience kar sake.</p>
+          </details>
+
+          <details>
+            <summary>Kya ye Excel ke normal formatting ko damage karega?</summary>
+            <p>Tool ka purpose Excel work ko faster banana hai. Important files par pehle backup ke saath test karna recommended hai.</p>
+          </details>
+
+          <details>
+            <summary>Payment ke baad same tool unlock ho jayega?</summary>
+            <p>Haan, payment confirmation ke baad paid license key activate ki jayegi. Aapko separate process explain kar diya jayega.</p>
+          </details>
+
+          <details>
+            <summary>Enterprise/team access mil sakta hai?</summary>
+            <p>Haan, office/team usage ke liye custom device count aur enterprise-level access ke liye WhatsApp par contact karein.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="page">
+        <div class="cta">
+          <h2>Excel ko apna assistant bana lo.</h2>
+          <p>
+            Manual cleaning, matching, merging, reporting aur PDF export me time waste mat karo.
+            ExcelCut Booster try karo aur daily Excel work ko smart workflow me convert karo.
+          </p>
+          <button class="btn btn-primary" onclick="openWhatsApp('trial')">WhatsApp: 8384882675</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="page">
+      © <span id="year"></span> ExcelCut Booster. Built for working professionals. | WhatsApp: 8384882675
+    </div>
+  </footer>
+
+  <div class="mobile-wa">
+    <button class="btn btn-primary" style="width:100%;" onclick="openWhatsApp('trial')">
+      Get 7 Days Trial on WhatsApp
+    </button>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
